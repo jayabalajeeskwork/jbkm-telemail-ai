@@ -1,0 +1,11 @@
+.google-signin-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.google-signin-container > div {
+  max-width: 100%;
+}
