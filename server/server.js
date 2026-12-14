@@ -13,7 +13,9 @@ const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
-
+const gmailRoutes = require("./routes/gmailRoutes");
+const emailRoutes = require("./routes/emailRoutes");
+const deadlineRoutes = require("./routes/deadlineRoutes");
 const app = express();
 
 app.use(cors({
@@ -28,7 +30,9 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
-
+app.use("/api/gmail", gmailRoutes);
+app.use("/api/emails", emailRoutes);
+app.use("/api/deadlines", deadlineRoutes);
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {

@@ -1,31 +1,73 @@
+
+import { useEffect, useState } from "react";
+
 import Sidebar from "../components/dashboard/Sidebar";
 import Header from "../components/dashboard/Header";
+import DeadlineList from "../components/DeadlineList";
+
+import { getDeadlines } from "../services/deadlineService";
+
 import "./Dashboard.css";
 
 function Dashboard() {
+  const [deadlines, setDeadlines] = useState([]);
+
+  useEffect(() => {
+    const loadDashboard = async () => {
+      try {
+        const data = await getDeadlines();
+        setDeadlines(data.deadlines || []);
+      } catch (error) {
+        console.error("Dashboard loading error:", error.message);
+      }
+    };
+
+    loadDashboard();
+  }, []);
+
+  const today = new Date();
+  const nextWeek = new Date();
+  nextWeek.setDate(today.getDate() + 7);
+
+  const activeDeadlines = deadlines.filter(
+    (item) =>
+      item.hasDeadline &&
+      item.status === "pending" &&
+      item.deadline &&
+      new Date(item.deadline) >= today
+  ).length;
+
+  const upcomingTasks = deadlines.filter(
+    (item) =>
+      item.status === "pending" &&
+      item.deadline &&
+      new Date(item.deadline) >= today &&
+      new Date(item.deadline) <= nextWeek
+  ).length;
+
   const stats = [
     {
-      title: "Total Emails",
-      value: "0",
-      description: "Emails processed",
+      title: "Detected Tasks",
+      value: deadlines.length,
+      description: "Tasks identified by Gemini",
       icon: "✉",
     },
     {
       title: "Active Deadlines",
-      value: "0",
-      description: "Tasks to complete",
+      value: activeDeadlines,
+      description: "Pending future deadlines",
       icon: "◷",
     },
     {
       title: "Upcoming Tasks",
-      value: "0",
-      description: "Tasks approaching",
+      value: upcomingTasks,
+      description: "Due within 7 days",
       icon: "✓",
     },
     {
       title: "Active Reminders",
       value: "0",
-      description: "Reminders scheduled",
+      description: "Telegram integration pending",
       icon: "♧",
     },
   ];
@@ -47,7 +89,9 @@ function Dashboard() {
               </p>
             </div>
 
-            <button className="connect-email-button">Connect Gmail</button>
+            <button className="connect-email-button">
+              Connect Gmail
+            </button>
           </section>
 
           <section className="dashboard-stats">
@@ -65,23 +109,9 @@ function Dashboard() {
             ))}
           </section>
 
+          <DeadlineList />
+
           <section className="dashboard-lower">
-            <div className="dashboard-panel">
-              <div className="panel-heading">
-                <h3>Upcoming Deadlines</h3>
-                <span>View all</span>
-              </div>
-
-              <div className="empty-state">
-                <div className="empty-icon">◷</div>
-                <h4>No deadlines yet</h4>
-                <p>
-                  Connect your Gmail account to discover important deadlines
-                  from your emails.
-                </p>
-              </div>
-            </div>
-
             <div className="dashboard-panel">
               <div className="panel-heading">
                 <h3>Recent Activity</h3>
@@ -90,7 +120,9 @@ function Dashboard() {
               <div className="empty-state">
                 <div className="empty-icon">✉</div>
                 <h4>No recent activity</h4>
-                <p>Your email processing activity will appear here.</p>
+                <p>
+                  Your email processing activity will appear here.
+                </p>
               </div>
             </div>
           </section>

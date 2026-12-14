@@ -240,3 +240,83 @@
   color: #6b7280;
   font-size: 13px;
 }
+
+
+.emails-section {
+  width: 100%;
+  margin-top: 30px;
+}
+
+.gmail-connect-card,
+.gmail-email-card {
+  background: white;
+  padding: 22px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.gmail-connect-card button,
+.gmail-connected-header button,
+.gmail-connected-section > button {
+  padding: 11px 20px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.gmail-connected-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.gmail-email-card h4 {
+  margin-bottom: 10px;
+}
+
+.gmail-email-card p {
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.gmail-success {
+  color: #16803c;
+  margin-bottom: 15px;
+}
+
+.gmail-error {
+  color: #dc2626;
+  margin-bottom: 15px;
+}
+
+.gmail-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.gmail-analysis-section {
+  margin-top: 30px;
+}
+
+.gmail-analysis-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 15px 0;
+}
+
+.gmail-analysis-card h4 {
+  margin-bottom: 15px;
+}
+
+.gmail-analysis-card p {
+  margin: 8px 0;
+}

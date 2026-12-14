@@ -1,0 +1,32 @@
+
+.deadline-section {
+  margin-top: 35px;
+}
+
+.deadline-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.deadline-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.deadline-card {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+}
+
+.deadline-card h3 {
+  margin-bottom: 12px;
+}
+
+.deadline-card p {
+  margin: 9px 0;
+}
