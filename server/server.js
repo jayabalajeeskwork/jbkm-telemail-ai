@@ -1,7 +1,13 @@
 
+const dns = require("dns");
+
+// Use Google DNS for MongoDB Atlas SRV resolution
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
+require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
 
 const connectDB = require("./config/db");
 
@@ -26,11 +32,16 @@ app.use("/api/users", userRoutes);
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
-  await connectDB();
+  try {
+    await connectDB();
 
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
+    app.listen(PORT, () => {
+      console.log(`JBKM TeleMail AI Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
+  }
 };
 
 startServer();
