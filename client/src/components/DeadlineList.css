@@ -30,3 +30,27 @@
 .deadline-card p {
   margin: 9px 0;
 }
+
+.deadline-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.deadline-actions button {
+  padding: 8px 13px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.deadline-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.deadline-error {
+  color: #dc2626;
+  margin: 12px 0;
+}

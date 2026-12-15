@@ -1,0 +1,165 @@
+
+.deadlines-page {
+  padding: 30px;
+}
+
+.deadlines-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.deadlines-header p {
+  color: #777;
+  margin-top: 8px;
+}
+
+.deadline-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.deadline-filters button,
+.deadlines-header button {
+  padding: 9px 16px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  cursor: pointer;
+  background: white;
+}
+
+.deadline-filters button.active {
+  background: #24245c;
+  color: white;
+}
+
+.deadlines-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.deadline-page-card {
+  background: white;
+  padding: 20px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+.deadline-card-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.deadline-page-card p {
+  margin: 10px 0;
+  color: #555;
+}
+
+.priority {
+  font-size: 12px;
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+.priority.high {
+  color: #dc2626;
+}
+
+.priority.medium {
+  color: #d97706;
+}
+
+.priority.low {
+  color: #16a34a;
+}
+
+.deadline-page-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.deadline-page-actions button {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.deadline-page-actions button:disabled {
+  opacity: 0.5;
+}
+
+.deadlines-empty {
+  padding: 50px 20px;
+  text-align: center;
+  background: white;
+  border-radius: 10px;
+}
+
+.deadline-error {
+  color: #dc2626;
+  margin-bottom: 15px;
+}
+
+.manual-deadline-section {
+  margin-bottom: 25px;
+}
+
+.manual-deadline-section > button,
+.manual-deadline-form button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #24245c;
+  color: white;
+  cursor: pointer;
+}
+
+.manual-deadline-form {
+  display: grid;
+  gap: 12px;
+  max-width: 550px;
+  margin-top: 15px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+.manual-deadline-form input,
+.manual-deadline-form textarea,
+.manual-deadline-form select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.manual-deadline-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.manual-deadline-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.deadline-search {
+  width: 100%;
+  max-width: 450px;
+  padding: 11px 14px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 14px;
+}
